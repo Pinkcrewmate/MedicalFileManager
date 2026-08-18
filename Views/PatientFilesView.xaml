@@ -1,0 +1,505 @@
+<UserControl x:Class="Sync___Proiect_de_licenta.Views.PatientFilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F4F7FB">
+
+    <UserControl.Resources>
+
+        <SolidColorBrush x:Key="PrimaryBrush"
+                         Color="#2563EB"/>
+
+        <SolidColorBrush x:Key="PrimaryHoverBrush"
+                         Color="#1D4ED8"/>
+
+        <SolidColorBrush x:Key="DangerBrush"
+                         Color="#DC2626"/>
+
+        <SolidColorBrush x:Key="DangerHoverBrush"
+                         Color="#B91C1C"/>
+
+        <SolidColorBrush x:Key="TextBrush"
+                         Color="#111827"/>
+
+        <SolidColorBrush x:Key="MutedTextBrush"
+                         Color="#6B7280"/>
+
+        <SolidColorBrush x:Key="BorderBrushSoft"
+                         Color="#E5E7EB"/>
+
+        <Style x:Key="PrimaryButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="38"/>
+
+            <Setter Property="MinWidth"
+                    Value="120"/>
+
+            <Setter Property="Padding"
+                    Value="16,0"/>
+
+            <Setter Property="Background"
+                    Value="{StaticResource PrimaryBrush}"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="{StaticResource PrimaryHoverBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled"
+                                     Value="False">
+
+                                <Setter Property="Opacity"
+                                        Value="0.45"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="38"/>
+
+            <Setter Property="MinWidth"
+                    Value="120"/>
+
+            <Setter Property="Padding"
+                    Value="16,0"/>
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="Foreground"
+                    Value="#1E3A8A"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#C7D2FE"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#EEF2FF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Height"
+                    Value="38"/>
+
+            <Setter Property="MinWidth"
+                    Value="120"/>
+
+            <Setter Property="Padding"
+                    Value="16,0"/>
+
+            <Setter Property="Background"
+                    Value="{StaticResource DangerBrush}"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Cursor"
+                    Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="{StaticResource DangerHoverBrush}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+
+                                <Setter Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page title -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="Patient files"
+                       FontSize="26"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextBrush}"
+                       Margin="0,0,0,5"/>
+
+            <TextBlock Text="View and manage the medical files assigned to a patient."
+                       FontSize="13"
+                       Foreground="{StaticResource MutedTextBrush}"/>
+        </StackPanel>
+
+        <!-- Patient search -->
+        <!-- Patient search -->
+        <Border Grid.Row="1"
+        Background="White"
+        BorderBrush="{StaticResource BorderBrushSoft}"
+        BorderThickness="1"
+        CornerRadius="14"
+        Padding="20"
+        Margin="0,0,0,16">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="480"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                   Text="Search patient"
+                   VerticalAlignment="Center"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource TextBrush}"
+                   Margin="0,0,12,0"/>
+
+                <!-- Search field and result popup -->
+                <Grid Grid.Column="1">
+
+                    <TextBox x:Name="PatientSearchBox"
+                     Text="{Binding PatientSearchText,
+                                    Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     Height="40"
+                     Padding="12,7"
+                     VerticalContentAlignment="Center"
+                     FontSize="14"
+                     BorderBrush="#D1D5DB"
+                     BorderThickness="1"
+                     Background="White"
+                     ToolTip="Search by name, patient code or email"/>
+
+                    <Popup IsOpen="{Binding IsPatientSearchOpen,
+                                    Mode=TwoWay}"
+                   PlacementTarget="{Binding ElementName=PatientSearchBox}"
+                   Placement="Bottom"
+                   AllowsTransparency="True"
+                   StaysOpen="True"
+                   Focusable="False">
+
+                        <Border Width="{Binding ActualWidth,
+                                        ElementName=PatientSearchBox}"
+                        MaxHeight="280"
+                        Background="White"
+                        BorderBrush="#D1D5DB"
+                        BorderThickness="1"
+                        CornerRadius="0,0,8,8">
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                  MaxHeight="280">
+
+                                <ListBox ItemsSource="{Binding FilteredPatients}"
+                                 SelectedItem="{Binding SelectedPatient,
+                                                        Mode=TwoWay}"
+                                 BorderThickness="0"
+                                 Background="White">
+
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Padding"
+                                            Value="12,10"/>
+                                            <Setter Property="HorizontalContentAlignment"
+                                            Value="Stretch"/>
+                                            <Setter Property="Cursor"
+                                            Value="Hand"/>
+
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                                    <Setter Property="Background"
+                                                    Value="#EEF2FF"/>
+                                                </Trigger>
+
+                                                <Trigger Property="IsSelected"
+                                                 Value="True">
+                                                    <Setter Property="Background"
+                                                    Value="#DBEAFE"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0"
+                                                   Text="{Binding LastName}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextBrush}"/>
+
+                                                <TextBlock Grid.Column="1"
+                                                   Text=", "
+                                                   FontWeight="SemiBold"/>
+
+                                                <TextBlock Grid.Column="2"
+                                                   Text="{Binding FirstName}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextBrush}"/>
+
+                                                <TextBlock Grid.Column="3"
+                                                   Text="  ·  "
+                                                   Foreground="{StaticResource MutedTextBrush}"/>
+
+                                                <TextBlock Grid.Column="4"
+                                                   Text="{Binding PatientCode}"
+                                                   Foreground="{StaticResource MutedTextBrush}"/>
+
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+
+                <Button Grid.Column="2"
+                Content="Refresh files"
+                Style="{StaticResource SecondaryButtonStyle}"
+                Margin="12,0,0,0"
+                Command="{Binding LoadFilesCommand}"/>
+
+                <TextBlock Grid.Column="3"
+                   Text="Enter at least 3 characters. Search by name, patient code or email."
+                   VerticalAlignment="Center"
+                   Foreground="{StaticResource MutedTextBrush}"
+                   FontSize="12"
+                   Margin="14,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- File actions -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="16"
+                Margin="0,0,0,16">
+
+            <StackPanel Orientation="Horizontal">
+
+                <Button Content="Add file"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Margin="0,0,10,0"
+                        Command="{Binding AddFileCommand}"/>
+
+                <Button Content="Open file"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,0,10,0"
+                        Command="{Binding OpenFileCommand}"/>
+
+                <Button Content="Rename file"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="0,0,10,0"
+                        Command="{Binding RenameFileCommand}"/>
+
+                <Button Content="Delete file"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{Binding DeleteFileCommand}"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- Files table -->
+        <Border Grid.Row="3"
+                Background="White"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="1">
+
+            <DataGrid ItemsSource="{Binding PatientFiles}"
+                      SelectedItem="{Binding SelectedFile, Mode=TwoWay}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      BorderThickness="0"
+                      RowHeight="42"
+                      ColumnHeaderHeight="42"
+                      AlternatingRowBackground="#F9FAFB">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Name"
+                                        Binding="{Binding Name}"
+                                        Width="220"/>
+
+                    <DataGridTextColumn Header="Relative path"
+                                        Binding="{Binding RelativePath}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Size"
+                                        Binding="{Binding Size}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Modified"
+                                        Binding="{Binding ModifiedAt,
+                                                          StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                        Width="170"/>
+
+                    <DataGridTextColumn Header="Location"
+                                        Binding="{Binding Location}"
+                                        Width="140"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Status -->
+        <Border Grid.Row="4"
+                Background="White"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="12"
+                Margin="0,16,0,0">
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+    </Grid>
+</UserControl>
